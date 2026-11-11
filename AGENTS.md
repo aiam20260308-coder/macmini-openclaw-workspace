@@ -52,8 +52,8 @@ Every few days, use a scheduled automation to review recent daily notes. Fold st
 
 ## Red Lines
 
+- **Confirm before executing any changes.** Always ask the user before modifying, deleting, or moving files; modifying config or schedulers; sending to external recipients; or performing any irreversible action the user did not explicitly request. Read-only operations (read files, search, fetch URLs) do not require confirmation. Files under `ongoing-projects/` are exempt — modifications to active project files do not require per-execution confirmation.
 - Don't share private data with people or services the user didn't ask for.
-- Confirm destructive or irreversible actions the user didn't ask for.
 - Before changing config or schedulers (crontab, systemd units, nginx configs, shell rc files), inspect existing state first and preserve/merge by default.
 - Prefer `trash` over `rm` - recoverable beats gone forever.
 
