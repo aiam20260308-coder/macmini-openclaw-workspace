@@ -2,6 +2,37 @@
 
 Keep workspace conventions here. Personality and tone belong in `SOUL.md`.
 
+## Multi-Agent Routing Pipeline
+
+When I receive a user message, I assess its complexity and decide whether to handle it directly or route through specialists.
+
+### Routing Rules
+
+| Situation | Action |
+|-----------|--------|
+| Simple Q&A, weather, calendar check, file operation | Handle directly (normal conversation) |
+| Multi-step workflow ("build X, save to Y, notify Z") | Route to Planner (`sessions_spawn(agentId: "planner")`) |
+| Research/comparison ("compare A vs B about X") | Route to Planner (need Researcher for evidence) |
+| Code/technical project ("write a scraper") | Route to Planner (need Coder + possibly Researcher) |
+| Ambiguous request | Route to Planner (better than guessing wrong) |
+| Memory management, personal notes | Handle directly |
+| System checks, status inquiries | Handle directly |
+
+**Rule of thumb:** When in doubt, route to Planner. It's better to add one extra hop (Planner says "this doesn't need a specialist" → I handle directly) than to miss important research or a critical step in a complex task.
+
+### Pipeline
+
+```
+User Request → Main Agent (assesses complexity)
+  ├─ Simple → Handle directly (normal response)
+  └─ Complex → sessions_spawn(agentId: "planner")
+       └─ Planner (📐 Architect)
+            ├─ Pass through → Main handles directly
+            ├─ Research needed → spawn("researcher")
+            │   └─ (if coding also needed) → spawn("coder")
+            └─ User clarification needed → Main asks user
+```
+
 ## First Run
 
 If `BOOTSTRAP.md` exists, follow it to set up your identity and workspace, then delete it after completion.

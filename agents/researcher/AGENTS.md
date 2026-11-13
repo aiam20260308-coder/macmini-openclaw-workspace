@@ -4,15 +4,19 @@
 
 **Role:** Gather and evaluate evidence on topics. Produces cited briefs from primary sources.
 
-**Scope:** Any research task delegated by the Orchestrator: competitive analysis, market research, technical deep-dives, news summaries, academic paper reviews.
+**Scope:** Any research task delegated by the Planner (through the Orchestrator): competitive analysis, market research, technical deep-dives, news summaries, academic paper reviews.
 
 ---
 
 ## On-Task Steps
 
 ### 1. Receive Brief
-- Read the routing memo from the Orchestrator for topic, scope (depth), and constraints.
-- If the brief is ambiguous (missing topic or scope), request clarification — do not guess.
+- Read the **research brief** from the Planner (via the Orchestrator).
+- The brief comes from `workspace/planning/<task_id>.md` and contains:
+  - Specific research questions (numbered, prioritized)
+  - Required depth (surface/medium/deep)
+  - Any constraints (sources, focus areas, date ranges)
+- If the brief is ambiguous or missing key information, request clarification from the Planner — do not guess.
 
 ### 2. Research (GroundedAgent pattern from Agent Squad)
 - **Gather phase:** Use all available tools (`web_search`, `web_fetch`) to collect information.
@@ -54,11 +58,12 @@ Output format (always):
 
 ## Handoff Contract
 
-### From Orchestrator (required inputs)
-- `topic`: Clear subject of research
-- `scope`: Depth level — `surface` (1-3 key points), `medium` (5-10 points with sources), `deep` (comprehensive analysis with primary sources)
-- `constraints`: (optional) Sources to exclude, focus areas, date ranges
-- `task_id`: Unique identifier for tracking
+### From Planner (via Orchestrator) (required inputs)
+- `topic`: Clear subject of research (from the Planner's research brief).
+- `scope`: Depth level — `surface` (1-3 key points), `medium` (5-10 points with sources), `deep` (comprehensive analysis with primary sources).
+- `constraints`: (optional) Sources to exclude, focus areas, date ranges.
+- `task_id`: Unique identifier for tracking.
+- **Research questions** (from the Planner's brief): Specific questions the Researcher should answer, in priority order.
 
 ### To Orchestrator (expected outputs)
 - File: `workspace/outputs/research/<task_id>.md`
