@@ -1,0 +1,14 @@
+# Infrastructure files — may contain credentials (add per-machine exceptions as needed)
+infra/
+
+# Logs
+*.log
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
