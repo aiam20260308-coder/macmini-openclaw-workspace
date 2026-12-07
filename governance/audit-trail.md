@@ -97,3 +97,13 @@ Audits should be triggered outside the regular schedule when:
 | 2026-12-07 | modify | Tutorial bot: Discord allowlist (Tutoral VM) | Added AIam server (guild 1563596150903148626, all channels via "*") so Tutorial bot can converse with Alice (host gateway) | governance/gateways.md + infra/tutoral.md | user (Alexlam) | Config backed up first; gateway restarted; cross-bot mention test Alice→Tutorial bot verified in channel 一般 (1563596152019091638) |
 | 2026-12-07 | fix | governance docs: guild IDs | Corrected swapped guild IDs — 林sir is 1563595898079027350 (Tutorial bot), AIam is 1563596150903148626 (Alice); docs previously attributed AIam's ID to 林sir | governance/gateways.md, infra/host.md, infra/tutoral.md | The Governor (self-audit) | Verified live via Discord API on both gateways; IDs are near-identical snowflakes, easy to confuse |
 | 2026-12-07 | fix | governance drift-check (weekly probe) | Version drift: host docs said 2026.11.2, live is 2026.11.9 (0032b1d); Alice CLI/Gateway version placeholder → 2026.11.1 (4ffdd20); Alice Discord listed "not configured" in gateways.md but probe shows AIam guild 1563596150903148626 / channel 1563596152019091638 (一般) enabled; model count corrected 9→10 (live OMLX verified via Alice); removed stale `openclaw` agent row from infra/host.md (probe + `openclaw agents list` show only main, ciso) | governance/gateways.md, infra/host.md, infra/tutoral.md | The Governor (weekly drift-check) | All IDs verified against live infra-probe.sh output 2026-12-07T05:54Z; all three gateways healthy/live |
+
+## 2026-12-07 — Workspace cleanup (user-authorized)
+
+- Trashed stale artifacts: `media/Tex/` (leftover render cache), `plugins-research.md` (stale root research doc from Nov 9). Both recoverable via Trash.
+- No archive folder created: completed projects stay in `ongoing-projects/` and are marked completed in `ONGOING-PROJECTS.md` (rule added to AGENTS.md lifecycle section).
+- `ONGOING-PROJECTS.md` rewritten as accurate index (2 active: math-tutoral, manim-videos; 4 completed/stale marked with dates).
+- `governance/script-tracking.md` synced to actual layout (`scripts/admin/`, `scripts/governance/`), added infra-probe registry note.
+- `.gitignore` extended with `.env` patterns after finding untracked `ongoing-projects/math-tutoral/logger-bot/.env/.bot-token` — github-sync.sh does `git add .` + push, so the token would have been published. Verified excluded from commit.
+- Committed ~14 previously untracked governance docs, catalog/, ongoing-projects/, skills/, script moves (commit e61a1aa).
+- Flagged (not fixed): `knowledge-vault-mcp/node_modules/` (~26MB, 3657 files) was committed before node_modules/ was gitignored. Purge requires history rewrite — deferred pending user decision.
