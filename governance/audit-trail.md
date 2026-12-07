@@ -107,3 +107,12 @@ Audits should be triggered outside the regular schedule when:
 - `.gitignore` extended with `.env` patterns after finding untracked `ongoing-projects/math-tutoral/logger-bot/.env/.bot-token` — github-sync.sh does `git add .` + push, so the token would have been published. Verified excluded from commit.
 - Committed ~14 previously untracked governance docs, catalog/, ongoing-projects/, skills/, script moves (commit e61a1aa).
 - Flagged (not fixed): `knowledge-vault-mcp/node_modules/` (~26MB, 3657 files) was committed before node_modules/ was gitignored. Purge requires history rewrite — deferred pending user decision.
+
+## 2026-12-07 — Git history rewrite: purge node_modules (user-authorized)
+
+- Purged `knowledge-vault-mcp/node_modules/` (~3,700 files, introduced in old commit 3135e2a "Auto-sync") from entire git history via `git filter-branch --index-filter`.
+- Safety: full bundle backup at `/tmp/workspace-pre-rewrite.bundle` before rewrite; backup branch + refs/original cleaned after verification.
+- Verified: no ref (local or remote) contains node_modules; `.git` shrank 5.8M → ~4.7M packed.
+- Remote had diverged (7 old auto-sync/setup commits); verified local tree was complete (all 39 "missing" files existed on disk), then force-pushed with `--force-with-lease`.
+- Remote main now = local main (353c90a). GitHub repo no longer carries the dependency blob.
+- Note: anyone with an existing clone must re-clone (history rewritten). Only this workspace clones it.
