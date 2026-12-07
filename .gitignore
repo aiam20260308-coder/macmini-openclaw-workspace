@@ -12,3 +12,6 @@ Thumbs.db
 # Secrets
 *.pem
 *.key
+.env
+.env/*
+**/.env/**

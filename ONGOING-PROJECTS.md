@@ -1,37 +1,53 @@
 # Ongoing Projects
 
-Active projects I'm working on. Files under this directory can be modified without confirmation for each individual execution.
+Index of project folders under `ongoing-projects/`. Files under this directory can be modified without confirmation for each individual execution.
 
-## Projects
+<!-- last audit: 2026-12-07 -->
 
-### 1. Knowledge Vault (MCP Server)
-**Status:** Planning
-**Location:** `/Users/alexlam/.openclaw/workspace/ongoing-projects/knowledge-vault-mcp/`
+## Rule
 
-Building an MCP server for multi-agent knowledge vault access.
+Completed projects **stay in place** — no archive folder. Mark them completed here with the date. Throwaway scratch belongs in `/tmp`; reusable tools get promoted to `scripts/` and registered in `governance/script-tracking.md`.
 
-**Goals:**
-- Expose `list_raw()`, `list_wiki()`, `read_article(name)`, `query_index()` tools
-- Register with OpenClaw: `openclaw mcp add knowledge-vault`
-- Enable automatic discovery across all agents on the gateway
+## Active
 
-**Steps:**
-1. Design the server architecture (Node.js or Python)
-2. Implement the 4 tools
-3. Test with `openclaw mcp doctor`
-4. Register and verify across agents
+### math-tutoral
+**Status:** Active (Phase 1 deployed 2026-12-04 — LoggerBot + VM agent; tutoring features deferred)
+**Location:** `ongoing-projects/math-tutoral/`
+LoggerBot Discord bot + Tutoral VM agent config. VM: 192.168.139.106:18791. See `infra/tutoral.md`.
 
-**Vault location:** `/Volumes/external/knowledge-vault/` (read-only source, MCP server exposes it)
+### manim-videos
+**Status:** Active (capability confirmed 2026-12-04; test scripts trashed 2026-12-06, architecture decision kept)
+**Location:** `ongoing-projects/manim-videos/`
+Local Manim rendering for 3Blue1Brown-style tutoring material. Rendering knowledge lives in skill `manim-math-graph-rendering`.
 
----
+## Completed
+
+### governance-scripts
+**Status:** Completed 2026-11-21
+**Location:** `ongoing-projects/governance-scripts/`
+Produced the `scripts/admin/` + `scripts/governance/` layout and `script-tracking.md` policy. Scripts are live.
+
+### multi-agent-architecture
+**Status:** Completed 2026-11-12 (research + synthesis)
+**Location:** `ongoing-projects/multi-agent-architecture/`
+Five agent specs; the agents themselves are deployed under `agents/`. Research docs kept as historical reference.
+
+### knowledge-vault-mcp
+**Status:** Completed (MCP server registered and live)
+**Location:** `ongoing-projects/knowledge-vault-mcp/` (planning docs) — **code lives at workspace root `knowledge-vault-mcp/` as live infrastructure**
+Exposes `/Volumes/external/knowledge-vault/` to agents via MCP.
+
+### governance-gap-assessment
+**Status:** Stale draft (2026-11-20) — gaps listed have since been closed
+**Location:** `ongoing-projects/governance-gap-assessment/`
+Superseded by `governance/` docs: agent-registry.md, script-tracking.md, automations.md, audit-trail.md.
 
 ## How to Use
 
 When starting a new project:
-1. Create a folder here: `ongoing-projects/<project-name>/`
-2. Add a `README.md` with goals and steps
-3. Update this file with a project entry
+1. Create `ongoing-projects/<project-name>/` with a `README.md` (goals, steps)
+2. Add an entry under **Active** here
 
-When the project completes or is archived:
-- Move the folder to `archived-projects/`
-- Update this file with status "completed" or "archived"
+When a project completes:
+- Move its entry to **Completed** with the completion date
+- Keep the folder in place; do not create an archive tree

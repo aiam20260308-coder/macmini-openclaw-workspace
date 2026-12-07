@@ -1,0 +1,16 @@
+{
+  "name": "math-tutoral-logger",
+  "version": "1.0.0",
+  "description": "Lightweight Discord voice state logger for Math Tutoral server",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

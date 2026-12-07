@@ -72,6 +72,8 @@ Three-tier rule — decide placement by the file's scope, not by convenience:
 
 Rule of thumb: meaningful for one project → that project's folder; meaningful nowhere in particular → `/tmp`. No lingering tmp folder in the workspace.
 
+Project lifecycle: completed projects stay in `ongoing-projects/` and are marked completed in `ONGOING-PROJECTS.md` with the date — no archive folder tree.
+
 ## First Run
 
 If `BOOTSTRAP.md` exists, follow it to set up your identity and workspace, then delete it after completion.

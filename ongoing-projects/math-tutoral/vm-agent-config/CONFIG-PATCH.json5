@@ -1,0 +1,18 @@
+// Applied to VM ~/.openclaw/openclaw.json on 2026-12-04 via `openclaw config patch`
+// VM: 192.168.139.106, agent: main
+{
+  commands: {
+    // Both of Lam's Discord accounts marked as owner
+    ownerAllowFrom: ["discord:170727204500668416", "discord:1563594784377937931"]
+  },
+  agents: {
+    entries: {
+      main: {
+        // Restricted tool allowlist (web/browser/github/gateway/etc. blocked)
+        tools: {
+          allow: ["read", "ls", "exec", "process", "write", "edit", "apply_patch", "message"]
+        }
+      }
+    }
+  }
+}

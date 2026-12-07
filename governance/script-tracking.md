@@ -2,44 +2,51 @@
 
 _Documenting all scripts, their status, what they produce, and whether they are tracked by git._
 
-<!-- observed: 2026-11-21 | status: active | last audit: 2026-11-21 -->
+<!-- observed: 2026-11-21 | status: active | last audit: 2026-12-07 -->
 
 ## Current Script Inventory
 
 | Script | Location | Produces | Git Tracked? | Purpose |
 |--------|----------|----------|--------------|---------|
-| **alice-healthcheck.sh** | `scripts/` | Terminal output (network, system, agent status) | ❌ No | SSH-based health check on Alice VM |
-| **github-sync.sh** | `scripts/` | Git push to remote | ✅ Yes | Daily git sync automation |
-| **sync-automations.sh** | `scripts/` | `automations.md` (governance doc) | ❌ No | Sync automation status from all gateways |
-| **infra-probe.sh** | `scripts/governance/` | JSON snapshot (stdout) | ✅ Yes | Read-only live-state probe of all 3 gateways; feeds weekly drift-check automation |
+| **alice-healthcheck.sh** | `scripts/admin/` | Terminal output (network, system, agent status) | ❌ No | SSH-based health check on Alice VM |
+| **github-sync.sh** | `scripts/admin/` | Git push to remote | ✅ Yes | Daily git sync automation |
+| **sync-automations.sh** | `scripts/governance/` | `automations.md` (governance doc) | ✅ Yes | Sync automation status from all gateways |
+| **infra-probe.sh** | `scripts/governance/` | JSON snapshot (stdout) | ✅ Yes | Read-only live-state probe of all gateways (registry-driven via `probe-targets.env`); feeds weekly drift-check automation |
 
 ### Detailed Inventory
 
 #### alice-healthcheck.sh
-- **Path:** `~/.openclaw/workspace/scripts/alice-healthcheck.sh`
+- **Path:** `~/.openclaw/workspace/scripts/admin/alice-healthcheck.sh`
 - **Type:** Operational (SSH-based)
 - **Output:** Terminal (network ping, system stats, agent status)
 - **Git tracked:** No
 - **Reason:** Operational script, requires SSH keys (not portable across sessions)
 - **Can be run by:** Main session only (isolated subagents lack SSH keys)
-- **Suggested relocation:** `scripts/admin/alice-healthcheck.sh` (per governance-scripts proposal)
 
 #### github-sync.sh
-- **Path:** `~/.openclaw/workspace/scripts/github-sync.sh`
+- **Path:** `~/.openclaw/workspace/scripts/admin/github-sync.sh`
 - **Type:** Operational (git push)
 - **Output:** Git remote push
 - **Git tracked:** Yes
 - **Reason:** Core automation tool, needs version control
 - **Can be run by:** Any session with git access
-- **Suggested relocation:** `scripts/admin/github-sync.sh` (per governance-scripts proposal)
 
 #### sync-automations.sh
-- **Path:** `~/.openclaw/workspace/scripts/sync-automations.sh`
+- **Path:** `~/.openclaw/workspace/scripts/governance/sync-automations.sh`
 - **Type:** Governance output (generates `automations.md`)
 - **Output:** `governance/automations.md` (governance document)
-- **Git tracked:** No
-- **Reason:** Governance script should be tracked (see recommendation below)
-- **Suggested relocation:** `scripts/governance/sync-automations.sh` (per governance-scripts proposal)
+- **Git tracked:** Yes
+- **Reason:** Governance script, tracked per policy
+- **Note:** Not currently scheduled by any automation or cron; manual-run only.
+
+#### infra-probe.sh (+ probe-targets.env)
+- **Path:** `~/.openclaw/workspace/scripts/governance/infra-probe.sh`
+- **Registry:** `~/.openclaw/workspace/scripts/governance/probe-targets.env` (one line per gateway: `name|type|ssh_target|gateway_port`)
+- **Type:** Governance (read-only live-state probe)
+- **Output:** JSON snapshot to stdout
+- **Git tracked:** Yes
+- **Used by:** "Governance drift-check" automation (weekly, Mondays 04:00 HKT)
+- **Adding a new gateway:** add one registry line + write its `infra/<name>.md` doc; no script changes needed.
 
 ## Tracking Policy
 
