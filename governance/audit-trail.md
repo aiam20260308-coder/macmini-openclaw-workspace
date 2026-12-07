@@ -1,0 +1,98 @@
+# Audit Trail Policy
+
+_Defining how agent and system changes are recorded, reviewed, and traced back to decisions._
+
+<!-- observed: 2026-12-04 | status: active | last audit: 2026-12-04 -->
+
+## Overview
+
+This policy establishes the audit trail for all governance-relevant changes: agent creation/deletion, model assignments, infrastructure changes, and automation updates. The audit trail serves two purposes: (1) traceability — knowing who/what made a change and why, and (2) accountability — having a record for periodic review.
+
+## Current State (First Audit, 2026-11-21)
+
+_No prior audit records exist. This document establishes the baseline._
+
+### Agents (as of 2026-11-21)
+
+| Agent | Gateway | Created | Model | Status | Decision Reference |
+|-------|---------|---------|-------|--------|-------------------|
+| **main** | Host (192.168.50.233:18790) | ~2026-10-25 | Qwen3.6-35B-A3B-4bit | ✅ active | Initial Governor setup |
+| **ciso** | Host (192.168.50.233:18790) | ~2026-11 | Qwen3.6-35B-A3B-4bit | ✅ active | Security agent setup |
+
+**Known changes:** None recorded (no audit trail before this date).
+
+### Infrastructure (as of 2026-11-21)
+
+| Change | Date | Reference |
+|--------|------|-----------|
+| Host gateway configured | ~2026-10 | Initial setup |
+| Alice VM created (OrbStack) | ~2026-11 | infra/alice.md |
+| Models catalog created | 2026-11-19 | catalog/models.md |
+| Infrastructure map created | 2026-11-19 | INFRASTRUCTURE.md |
+| Automations created (3) | 2026-11-19 | automations.md |
+
+## Audit Log Format
+
+Every governance-relevant change should be recorded with:
+
+| Field | Description |
+|-------|-------------|
+| **Date** | YYYY-MM-DD (or timestamp) |
+| **Action** | create / modify / retire / audit |
+| **Subject** | Agent ID, machine, model, automation |
+| **Reason** | Why the change was made |
+| **Decision Reference** | Link to relevant doc (e.g., `ongoing-projects/xxx/`) |
+| **Approved By** | Who/what authorized the change (user decision, automated process) |
+| **Notes** | Any additional context |
+
+### Example Entry
+
+```
+| 2026-11-19 | create | agent: main | Qwen3.6-35B-A3B-4bit on host | Governance agent setup | decision: initial setup | authorized: user (Alexlam) |
+```
+
+## Scheduled Audits
+
+| Audit Type | Frequency | Scope | Owner |
+|-----------|-----------|-------|-------|
+| **Agent registry review** | Quarterly (or on request) | All agents across all gateways | The Governor (governance agent) |
+| **Security audit** | Quarterly | Network exposure, SSH access, credential rotation | The Governor |
+| **Resource audit** | Monthly | Disk usage, model load status, concurrent agent count | The Governor |
+| **Automation health check** | Every 30 minutes (heartbeat) | Running automations, error states | Automated (heartbeat) |
+| **Infrastructure map review** | Quarterly or on change | Machine inventory, status, connections | The Governor |
+| **Script inventory review** | On script addition or quarterly | Scripts folder, tracking status, outputs | The Governor |
+
+## Ad-Hoc Audit Triggers
+
+Audits should be triggered outside the regular schedule when:
+
+| Trigger | Action |
+|---------|--------|
+| A new agent is created | Record in agent-registry.md with decision reference |
+| A model is reassigned | Record in audit log + update models.md |
+| A gateway goes offline for >24h | Record incident + root cause |
+| SSH keys are rotated | Record in security-standards.md |
+| Disk usage exceeds 80% | Record event + action taken |
+| User requests a system change | Record with decision reference |
+| A new VM is deployed | Record in infra/ + update INFRASTRUCTURE.md |
+
+## Audit Log
+
+| Date | Action | Subject | Reason | Decision Reference | Authorized By | Notes |
+|------|--------|---------|--------|-------------------|--------------|-------|
+| 2026-10-25 | create | agent: main | Initial Governor setup | Initial setup | user (Alexlam) | Default gateway agent |
+| 2026-10-25 | create | agent: ciso | Security agent setup | Security setup | user (Alexlam) | Separate workspace, no routing |
+| 2026-11-XX | create | VM: Alice | OrbStack sandbox VM | Sandbox requirement | user (Alexlam) | Ubuntu arm64, independent gateway |
+| 2026-11-19 | create | catalog/models.md | Model standardization | Governance documentation | user (Alexlam) | 7 OMLX models documented |
+| 2026-11-19 | create | infra/ docs | Per-machine documentation | Governance documentation | user (Alexlam) | host.md + alice.md |
+| 2026-11-19 | create | automations (3) | Scheduled monitoring | Governance automation | user (Alexlam) | heartbeat, memory-dreaming, vault-maintenance |
+| 2026-11-25 | investigate | MCP: code-graph, knowledge-vault | Confirmed stdio-only, no SSE support | Alice's VM cannot connect remotely | user (Alexlam) | Both servers CLI-focused, cannot be bridged remotely |
+| 2026-11-25 | find | MCP SSE support | Confirmed: neither server supports SSE/HTTP | Remote access via SSE ruled out | user (Alexlam) | Options: duplicate on Alice's VM, or build custom network proxy
+| 2026-12-03 | create | LoggerBot (Tutoral VM) | Voice activity logging for Math Tutoral server | ongoing-projects/math-tutoral/ | user (Alexlam) | Node.js + discord.js, logs to voice-activity.log; initially ad-hoc process |
+| 2026-12-04 | modify | Tutoral: main agent | Class-assistant identity + governance | ongoing-projects/math-tutoral/vm-agent-config/ | user (Alexlam) | IDENTITY/SOUL/AGENTS.md, users-map.md, tool allowlist, ownerAllowFrom (both Discord accounts); gateway restarted |
+| 2026-12-04 | remove | Summary script + cron (Tutoral VM) | Direction change: on-demand Q&A instead of daily summaries | ongoing-projects/math-tutoral/ | user (Alexlam) | summarize.js + 10 PM cron deleted per user request |
+| 2026-12-04 | create | service: math-tutoral-logger (Tutoral VM) | LoggerBot was ad-hoc process, died silently | ongoing-projects/math-tutoral/ | user (Alexlam) | systemd user service, Restart=always, restart-tested; logs/service.log added |
+| 2026-12-04 | modify | model: fleet-wide alignment | Qwen4-35B-A3B-oQ4e-mtp assigned to host (main+defaults), Alice (defaults+7 agents), Tutoral (defaults) | catalog/models.md | user (Alexlam) | One model fleet-wide to avoid memory churn; Qwen3.6 kept as host fallback only |
+| 2026-12-04 | create | manim-videos project | Manim math video pipeline on host (manim 0.22.1 + texlive + dvisvgm, no sudo); Phase 0 spike verified | ongoing-projects/manim-videos/PROJECT.md | user (Alexlam) | Owner-only access initially; Discord routing deferred to Phase 2 |
+| 2026-12-07 | modify | Tutorial bot: Discord allowlist (Tutoral VM) | Added AIam server (guild 1563596150903148626, all channels via "*") so Tutorial bot can converse with Alice (host gateway) | governance/gateways.md + infra/tutoral.md | user (Alexlam) | Config backed up first; gateway restarted; cross-bot mention test Alice→Tutorial bot verified in channel 一般 (1563596152019091638) |
+| 2026-12-07 | fix | governance docs: guild IDs | Corrected swapped guild IDs — 林sir is 1563595898079027350 (Tutorial bot), AIam is 1563596150903148626 (Alice); docs previously attributed AIam's ID to 林sir | governance/gateways.md, infra/host.md, infra/tutoral.md | The Governor (self-audit) | Verified live via Discord API on both gateways; IDs are near-identical snowflakes, easy to confuse |
