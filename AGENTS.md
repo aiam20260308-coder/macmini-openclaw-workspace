@@ -62,6 +62,16 @@ User Request → Main Agent (assesses complexity)
             └─ User clarification needed → Main asks user
 ```
 
+## File Lifecycle (scratch, project, tool)
+
+Three-tier rule — decide placement by the file's scope, not by convenience:
+
+1. **Throwaway scratch → `/tmp`.** One-off test scripts, probe artifacts, screenshots, intermediate renders. Never create a `tmp/` folder inside the workspace; the OS cleans `/tmp`.
+2. **Project work → `ongoing-projects/<name>/`.** Anything belonging to a specific project lives with it. When a project ends, its folder is the unit: keep, archive, or trash together. Never leave orphan files at the workspace root.
+3. **Reusable tools → `scripts/`** (`governance/` or `admin/`). Promote deliberately: only when a script is used across tasks, git-tracked, and registered in `governance/script-tracking.md`.
+
+Rule of thumb: meaningful for one project → that project's folder; meaningful nowhere in particular → `/tmp`. No lingering tmp folder in the workspace.
+
 ## First Run
 
 If `BOOTSTRAP.md` exists, follow it to set up your identity and workspace, then delete it after completion.
