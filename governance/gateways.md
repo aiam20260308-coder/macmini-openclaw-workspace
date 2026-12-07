@@ -2,13 +2,13 @@
 
 _Documentation for all OpenClaw gateways and supporting services. Updated on every change._
 
-<!-- observed: 2026-12-04 | status: active -->
+<!-- observed: 2026-12-07 | status: active -->
 
 ## Architecture Overview
 
 ```
 Mac mini (Host)
-  └── OMLX (vLLM) @ 127.0.0.1:8000  — 9 models
+  └── OMLX (vLLM) @ 127.0.0.1:8000  — 10 models
         ├── Host OpenClaw Gateway  @ 18790
         ├── Alice (VM) OpenClaw    @ 18789
         └── Tutoral (VM) OpenClaw  @ 18791
@@ -34,8 +34,8 @@ OrbStack Virtual Network: 192.168.139.0/24
 | Mode | Local (default profile) |
 | Auth | Token-based (token stored in `~/.openclaw/openclaw.json`) |
 | Dashboard | http://192.168.50.233:18790/ |
-| CLI Version | 2026.11.2 |
-| Gateway Version | 2026.11.2 |
+| CLI Version | 2026.11.9 (0032b1d) |
+| Gateway Version | 2026.11.9 (0032b1d) |
 | Service | LaunchAgent (`~/Library/LaunchAgents/ai.openclaw.gateway.plist`) |
 | Heap | 8192 MiB (16384 MiB constrained capacity) |
 
@@ -82,7 +82,7 @@ OrbStack Virtual Network: 192.168.139.0/24
 | Check | Result |
 |-------|--------|
 | Gateway | `{"ok":true,"status":"live"}` |
-| Model serving | ✅ 9 models |
+| Model serving | ✅ 10 models |
 
 ---
 
@@ -101,7 +101,8 @@ OrbStack Virtual Network: 192.168.139.0/24
 | Mode | Local |
 | Auth | Token-based (unique token per instance) |
 | Dashboard | http://192.168.139.94:18789/ |
-| CLI Version | (check via `ssh alexlam@Alice@orb "openclaw --version"`) |
+| CLI Version | 2026.11.1 (4ffdd20) |
+| Gateway Version | 2026.11.1 (4ffdd20) |
 | Service | systemd user (`openclaw-gateway.service`) |
 | Heap | 8019 MiB (16384 MiB constrained capacity) |
 
@@ -124,7 +125,7 @@ OrbStack Virtual Network: 192.168.139.0/24
 | Channel | Status | Config |
 |---------|--------|--------|
 | Telegram | ✅ Enabled | Bot token in config, `requireMention: true`, DM policy: `pairing` |
-| Discord | ❌ Not configured | |
+| Discord | ✅ Enabled | Server **AIam** (guild 1563596150903148626), channel 1563596152019091638 (一般); DM policy: `pairing` |
 
 ### SSH Access
 
@@ -243,7 +244,7 @@ Key: `~/.orbstack/ssh/id_ed25519`
 | Check | Result |
 |-------|--------|
 | Gateway | `{"ok":true,"status":"live"}` |
-| Model serving | ✅ 9 models (via host OMLX) |
+| Model serving | ✅ 10 models (via host OMLX) |
 
 ### ⚠️ Outstanding Items
 
