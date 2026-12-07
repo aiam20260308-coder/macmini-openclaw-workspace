@@ -116,3 +116,11 @@ Audits should be triggered outside the regular schedule when:
 - Remote had diverged (7 old auto-sync/setup commits); verified local tree was complete (all 39 "missing" files existed on disk), then force-pushed with `--force-with-lease`.
 - Remote main now = local main (353c90a). GitHub repo no longer carries the dependency blob.
 - Note: anyone with an existing clone must re-clone (history rewritten). Only this workspace clones it.
+
+## 2026-12-07 — Design decision: personal assistant on MacBook Air (design only, not built)
+
+- Lam plans to buy a MacBook Air as a dedicated personal-assistant machine ("CEO assistant": preferences, calendar, CV, school records). Master of Predictive Analytics at Curtin University (Australia) planned — both machines will travel together, so they stay on the same LAN.
+- Decision: NO new VM. Air = assistant's home (own gateway, own bot token, private workspace repo); Mac mini remains model farm (OMLX) + governance gateway. No local fallback model needed (machines co-located); 16GB Air sufficient.
+- Security stance: scoped access only (OAuth calendar/email, path-limited files), no stored passwords, sensitive actions require user confirmation. Air baseline: FileVault, screen lock, no inbound ports, LAN-only SSH, private repo only. Personal data never enters the public workspace repo.
+- Build deferred until hardware arrives. Pending decisions: Air specs at purchase, calendar/email ecosystem (Google vs iCloud), assistant identity + channel, Curtin campus/intake confirmation.
+- Governance follow-ups on build day: assign gateway port (candidate :18792), add infra/<name>.md, INFRASTRUCTURE.md row, ports.md entry, drift-check registry line, security-standards.md addendum, audit entry.
