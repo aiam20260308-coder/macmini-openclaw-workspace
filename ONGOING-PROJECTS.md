@@ -2,7 +2,7 @@
 
 Index of project folders under `ongoing-projects/`. Files under this directory can be modified without confirmation for each individual execution.
 
-<!-- last audit: 2026-12-07 -->
+<!-- last audit: 2026-12-08 -->
 
 ## Rule
 
@@ -19,6 +19,11 @@ LoggerBot Discord bot + Tutoral VM agent config. VM: 192.168.139.106:18791. See 
 **Status:** Active (capability confirmed 2026-12-04; test scripts trashed 2026-12-06, architecture decision kept)
 **Location:** `ongoing-projects/manim-videos/`
 Local Manim rendering for 3Blue1Brown-style tutoring material. Rendering knowledge lives in skill `manim-math-graph-rendering`.
+
+### personal-assistant
+**Status:** Active (design locked 2026-12-08, provisional; build blocked on MacBook Air purchase)
+**Location:** `ongoing-projects/personal-assistant/`
+Personal-assistant estate: Air gateway + assistant agent + two-zone vault, Tailscale link, no SSH to the Air. Design of record in `governance/audit-trail.md` (2026-12-08 entry).
 
 ## Completed
 
