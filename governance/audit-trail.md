@@ -124,3 +124,47 @@ Audits should be triggered outside the regular schedule when:
 - Security stance: scoped access only (OAuth calendar/email, path-limited files), no stored passwords, sensitive actions require user confirmation. Air baseline: FileVault, screen lock, no inbound ports, LAN-only SSH, private repo only. Personal data never enters the public workspace repo.
 - Build deferred until hardware arrives. Pending decisions: Air specs at purchase, calendar/email ecosystem (Google vs iCloud), assistant identity + channel, Curtin campus/intake confirmation.
 - Governance follow-ups on build day: assign gateway port (candidate :18792), add infra/<name>.md, INFRASTRUCTURE.md row, ports.md entry, drift-check registry line, security-standards.md addendum, audit entry.
+
+## 2026-12-08 — Locked architecture: personal assistant estate (design only, not built)
+
+Full design converged over the 2026-12-08 design session (Lam + Governor). Marked "locked" but explicitly provisional — Lam may revise after observing the system in use.
+
+**Machines**
+- Mac mini (unchanged): governance gateway :18790 (me), OMLX :8000 loopback-only, VMs Alice (:18789) + Tutorial (:18791), 64GB. Model farm + general-knowledge workspace.
+- MacBook Air (to be purchased): assistant's home — own gateway (candidate port :18792), own bot token, own private workspace repo, own channel to Lam. Native gateway process, NO VM (nested isolation rejected; isolation boundary = the physical machine + agent tool policy).
+
+**Agents**
+- Governor (mini): governance, standards, health monitoring.
+- Researcher (mini): permanent research agent — own workspace/memory/AGENTS.md with explicit research rules; NO personal-data access (web search/fetch + vault knowledge inbox only).
+- Assistant (Air): Lam's personal assistant — interface, capture, recall, local self-audit.
+- Vault structure on Air: two zones — `vault/personal/` (Air-only, never shared: CV, school, medical, financial) and `vault/knowledge/` (shared read-only across Tailnet devices: research notes, reference, course knowledge) with `knowledge/inbox/` as the researcher drop folder.
+
+**Cross-machine communication (corrected design)**
+- No native cross-gateway agent messaging exists in OpenClaw — `sessions_send` is same-gateway only (verified against docs 2026-12-08; earlier claim of cross-gateway sessions_send was wrong and corrected).
+- NO SSH to the Air (Lam's decision): smallest attack surface on the most sensitive machine. Trade accepted: Governor loses SSH-based monitoring; replaced by gateway health endpoint check over Tailscale (read-only). Admin access to the Air = Lam physically (or sessions Lam explicitly opens).
+- Tailscale mesh as transport: mini + Air (+ iPhone and future devices). Gateway API interaction token-authenticated over Tailnet only.
+- Hand-off pattern: researcher writes findings to `vault/knowledge/inbox/` on the Air; assistant is told the location and picks up locally. No data pushed through the Governor.
+- Discord stays human-facing only (as with Tutorial). Not for agent-to-agent data.
+
+**Tailscale share rules (governance conditions)**
+1. ACLs: only mini + Air (+ Lam's own devices, read-only for knowledge zone) can reach the share. Personal zone never enters any share path.
+2. Write scopes: researcher writes `knowledge/inbox/` only; assistant read-write to vault, no write elsewhere. Share scoped to vault directories, not whole disk.
+3. Encryption at rest: vault in encrypted volume/container on the Air.
+
+**Auditing (closes the no-SSH maintenance gap)**
+- Governor sets the standard (checklist in governance docs: FileVault, firewall, updates, backups, login items, Tailscale health, share scopes).
+- Assistant executes audits natively on the Air (no remote access needed).
+- Lam receives plain-language reports and approves fixes. The Air answers to Lam, audited by its own assistant, standards set by the Governor.
+
+**Build order (when Air arrives)**
+1. Security baseline (FileVault, screen lock, updates, firewall, no inbound ports except Tailnet gateway API).
+2. OpenClaw install + gateway (:18792 candidate), own bot token + Lam's channel.
+3. Tailscale membership + ACLs; share setup with zone split; gateway health check replaces SSH probe in drift-check registry.
+4. Governance registration: infra/<name>.md, INFRASTRUCTURE.md row, ports.md entry, probe-targets.env line (health-endpoint variant), security-standards.md addendum, audit entry.
+5. Assistant + researcher agent workspaces, vault two-zone layout, AGENTS.md rules, assistant self-audit checklist.
+
+**Still open (not blocking the design, blocking the build)**
+- Air purchase decision: awaiting battery cycle counts (tiebreaker for the 1000 HKD premium unit).
+- Calendar/email ecosystem: Google vs iCloud.
+- Assistant identity/name + channel.
+- Curtin campus/intake: Perth 2-year vs Singapore 16-month Data Science variant.
