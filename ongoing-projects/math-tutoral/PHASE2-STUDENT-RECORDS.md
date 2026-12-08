@@ -148,13 +148,17 @@ Five layers, none depending on the LLM "remembering to be careful":
 
 Discord identity = authentication; allowlist = admission; DB scoping = authorization; LLM = reasoning only.
 
-### 7c. Registration flow
+### 7c. Registration flow (revised 2026-12-08 — DM-first, personal info private)
 
-1. Student posts in #registration: name, level, subjects.
-2. Agent creates `students` row with `status=pending`, captures Discord ID.
-3. Agent pings Lam: "New registration: <name>, <level>, <subjects> — approve?"
-4. Lam approves → agent flips to `active`, adds Discord ID to DM allowlist, sends welcome DM.
-5. Rejected/ignored registrations stay `pending` (no records accrue, no DM access).
+1. Student posts "I want to register" in #registration (public signal only, no personal info).
+2. Agent replies in-channel: "DM me and I'll take it from there" → invites the student to DM.
+3. Student DMs the bot (first message opens the DM path for that peer). Agent collects name, level (S4-S6), subject(s) **privately in the DM** — the student's isolated per-peer session.
+4. Agent runs `register` → creates `students` row with `status=pending`, captures Discord ID. No access yet.
+5. Agent DMs Lam's teacher account (`discord:170727204500668416`): "New registration: <name>, <level>, <subjects> — approve?"
+6. Lam approves → agent flips to `active`, adds Discord ID to DM allowlist, sends welcome DM.
+7. Rejected/ignored registrations stay `pending` (no records accrue, no DM data access).
+
+**Why DM-first:** personal info (name, school level) never posted publicly; the registration conversation lives in the student's isolated session; #registration stays a clean signal channel. Note: an unapproved user can open a DM conversation but cannot access any records (scoped tool requires an enrolled student ID) — the allowlist controls data access, not conversation entry.
 
 ### 8. Build order (confirmed) — STATUS 2026-12-08
 
