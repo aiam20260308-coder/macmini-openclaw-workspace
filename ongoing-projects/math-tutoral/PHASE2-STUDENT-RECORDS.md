@@ -1,6 +1,6 @@
 # Phase 2 — Student Records & Lesson Tracking
 
-**Status:** Design draft (2026-12-08) — awaiting Lam approval before build
+**Status:** Design approved by Lam 2026-12-08 — ready to build
 **Scale target:** ~10 students now; design must scale to 50+ students, 3 subjects, years of history
 **Subjects:** DSE Math (Core + M1/M2 references), expandable
 **Storage host:** Tutorial VM (192.168.139.106), private data directory
@@ -130,8 +130,16 @@ data/materials/<student-slug>/<subject>/<topic>/
 4. Wire into agent workflow: AGENTS.md rule — bot logs every lesson end (topics, summary, mistakes, homework) before closing the session.
 5. First real lesson → validate the loop → adjust schema if reality disagrees.
 
-### 7. Open questions (for Lam)
+### 7. Decisions (answered by Lam 2026-12-08)
 
-- [ ] M1/M2 start date — affects when to seed M1/M2 topics (can wait; schema ready).
-- [ ] Do students get their own Discord channels for records access, or is everything private between you and the bot? (Default: private to you + bot.)
-- [ ] Parent reports in scope for Phase 2, or later?
+- [x] **M1/M2:** start alongside Core — depends on which students join. Schema handles it (subjects are rows); seed M1/M2 topics when the first M1/M2 student enrolls.
+- [x] **Channel structure:** NO per-student channels (too many for ~10 students). Instead: **one channel per subject** (DSE Math, M1, M2 as they start) + **DMs for private per-student queries**. Records live in the DB; the bot answers privately. Cross-student visibility: none — each student only ever sees their own records via DM.
+- [x] **Parent reports:** out of scope. Students are mostly adults; Lam reports to students directly.
+
+### 8. Build order (confirmed, ready to execute)
+
+1. Create `~/tutoral-data/` on Tutorial VM; init SQLite schema (v1 above) + seed subjects (DSE_MATH) + topics from HKDSE-SYLLABUS.md.
+2. Bot tooling: read/write helpers the agent uses around lessons (log lesson, append mistake, update progress, query student history).
+3. Backup job: daily snapshot to mini via Tailscale; verify restore once.
+4. Wire into agent workflow: AGENTS.md rule — bot logs every lesson end (topics, summary, mistakes, homework) before closing the session.
+5. First real lesson → validate the loop → adjust schema if reality disagrees.
