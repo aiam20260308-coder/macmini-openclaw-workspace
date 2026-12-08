@@ -148,14 +148,16 @@ Five layers, none depending on the LLM "remembering to be careful":
 
 Discord identity = authentication; allowlist = admission; DB scoping = authorization; LLM = reasoning only.
 
-### 7c. Registration flow (revised 2026-12-08 — DM-first, text-based, immediate response)
+### 7c. Registration flow (revised 2026-12-08 — approval-first, then info collection, language preference)
 
 1. Student posts "I want to register" in #registration (public signal only, no personal info).
-2. Agent does TWO things immediately: (a) replies in-channel "I will DM you and continue the process after I have the approval"; (b) DMs the student to collect name, level (S4-S6), subject(s) — the student's isolated per-peer session.
-3. Once the student's details are collected, agent runs `register` → creates `students` row with `status=pending`, captures Discord ID. No access yet.
-4. Agent DMs Lam's teacher account (`discord:170727204500668416`): "New registration: <name>, <level>, <subjects> — approve?"
-5. Lam approves → agent flips to `active`, adds Discord ID to DM allowlist, sends welcome DM.
+2. Agent does TWO things immediately: (a) replies in-channel "I will DM you and continue the process after I have the approval"; (b) DMs Lam's teacher account (`discord:170727204500668416`) with ONLY the student's Discord username + ID, asking "approve?".
+3. Lam approves.
+4. Agent then: (i) adds the student's Discord ID to the DM allowlist itself, (ii) runs `register` → pending row → `approve --owner` → active, (iii) DMs the student to collect name, level (S4-S6), subject(s) (CORE/M1/M2), and **preferred communication language (Traditional Chinese / English)** — stored via `complete --language zh|en`.
+5. Agent communicates with that student in their preferred language going forward.
 6. Rejected/ignored registrations stay `pending` (no records accrue, no DM data access).
+
+**Language preference:** new `preferred_language` column on `students` (default `en`, values `en`/`zh`). Collected post-approval via `complete`. The agent must use the stored language when tutoring that student.
 
 **Why DM-first:** personal info (name, school level) never posted publicly; the registration conversation lives in the student's isolated session; #registration stays a clean signal channel. Note: an unapproved user can open a DM conversation but cannot access any records (scoped tool requires an enrolled student ID) — the allowlist controls data access, not conversation entry.
 
