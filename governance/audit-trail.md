@@ -168,3 +168,13 @@ Full design converged over the 2026-12-08 design session (Lam + Governor). Marke
 - Calendar/email ecosystem: Google vs iCloud.
 - Assistant identity/name + channel.
 - Curtin campus/intake: Perth 2-year vs Singapore 16-month Data Science variant.
+
+---
+
+## 2026-12-08 — Infrastructure finding: OrbStack SSH proxy owns mini port 22
+
+**Observation (during math-tutoral Phase 2 backup build):** VM→mini SSH key auth is rejected even with a byte-identical key in `~/.ssh/authorized_keys`. Root cause: **OrbStack's SSH proxy (PID vmgr) listens on the mini's port 22**, intercepting inbound SSH and authenticating with its own key set — the mini's own sshd is not listening. Loopback SSH to the mini works (same key accepted); VM→mini :22 does not.
+
+**Consequence:** VM→mini push (scp/ssh) is not a reliable backup path. Backup direction reversed: **mini pulls from VM** (`~/tutoral-backups/pull-backup.sh`, cron 03:30 daily, 7-day retention). Restore verified 2026-12-08.
+
+**Governance note:** Any future VM→mini automation must use the pull direction or a non-22 path. When Tailscale joins the VMs (Air build), revisit — Tailscale SSH or a direct tailnet route may change this.

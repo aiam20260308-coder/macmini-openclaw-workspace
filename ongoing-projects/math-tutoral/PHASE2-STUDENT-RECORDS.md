@@ -1,6 +1,6 @@
 # Phase 2 — Student Records & Lesson Tracking
 
-**Status:** Approved by Lam 2026-12-08 — building on Tutorial VM via SSH
+**Status:** Approved by Lam 2026-12-08 — **built and deployed on Tutorial VM 2026-12-08** (steps 1–6 done; step 7 = first real lesson)
 **Scale target:** ~10 students now; design must scale to 50+ students, 3 subjects, years of history
 **Subjects:** CORE (DSE Math) + M1/M2 (students choose **either M1 or M2, not both** — per HKDSE-SYLLABUS.md). M1 = "Calculus and Statistics", M2 = "Algebra and Calculus".
 **Storage host:** Tutorial VM (192.168.139.106), private data directory
@@ -156,12 +156,12 @@ Discord identity = authentication; allowlist = admission; DB scoping = authoriza
 4. Lam approves → agent flips to `active`, adds Discord ID to DM allowlist, sends welcome DM.
 5. Rejected/ignored registrations stay `pending` (no records accrue, no DM access).
 
-### 8. Build order (confirmed, ready to execute)
+### 8. Build order (confirmed) — STATUS 2026-12-08
 
-1. Create `~/tutoral-data/` on Tutorial VM; init SQLite schema (v1 above, with `status` column) + seed subjects (CORE/M1/M2) + CORE topics from HKDSE-SYLLABUS.md.
-2. Bot tooling: scoped retrieval (`get_my_records` keyed to envelope sender ID), lesson logging, mistake append, progress update, student-history query.
-3. Registration flow: #registration channel handling, pending→active states, Lam approval ping.
-4. DM allowlist wiring: owner + approved students only.
-5. Backup job: daily snapshot to mini via Tailscale; verify restore once.
-6. Wire into agent workflow: AGENTS.md rule — bot logs every lesson end (topics, summary, mistakes, homework) before closing the session.
-7. First real lesson → validate the loop → adjust schema if reality disagrees.
+1. ✅ **Done.** `~/tutoral-data/` on Tutorial VM; SQLite schema v1 (with `status` column) at `schema/init.sql`; subjects seeded as CORE/M1/M2; 45 CORE topic rows (42 topics + 3 unit rows) from HKDSE-SYLLABUS.md §1.
+2. ✅ **Done.** Scoped tool `~/tutoral-data/tutoral-records.py`: `records`/`materials` keyed to `--sender-id` (no cross-student parameter exists — verified `records --help` has 0 occurrences of student-id); `log-lesson`/`log-mistake`/`update-progress`; `register`/`approve` (approve requires `--owner`). End-to-end loop tested; cross-student isolation verified; test data cleared.
+3. ✅ **Done.** #registration channel created in the Math Tutoral guild (id `1579717715579371571`), enabled in gateway config, topic text set. Agent AGENTS.md rule: register → ping Lam → never self-approve.
+4. ✅ **Done.** DM allowlist: `channels.discord.dmPolicy=allowlist`, `allowFrom` = Lam's two Discord IDs (teacher `170727204500668416`, owner account `1563594784377937931`). Students added on approval (AGENTS.md rule 3 reminds Lam).
+5. ✅ **Done — with a design correction.** Backup is a **mini-side daily pull** (`~/tutoral-backups/pull-backup.sh`, cron 03:30), NOT VM→mini push. Reason: OrbStack's SSH proxy owns port 22 on the mini and rejects VM→mini key auth; mini→VM pull works cleanly. 7-daily retention; restore verified 2026-12-08 (full DB integrity from archive). Tailscale migration noted for when the Air joins.
+6. ✅ **Done.** VM agent AGENTS.md: Student Records section — always use the tool via exec, sender-ID discipline, registration rules, lesson-logging-at-end-of-lesson rule, mistake severity/pattern tagging, identity-contradiction rule.
+7. ⏳ **Pending.** First real lesson → validate the loop → adjust schema if reality disagrees.
