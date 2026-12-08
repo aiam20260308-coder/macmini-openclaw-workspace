@@ -1,8 +1,8 @@
 # Phase 2 — Student Records & Lesson Tracking
 
-**Status:** Design approved by Lam 2026-12-08 — ready to build
+**Status:** Approved by Lam 2026-12-08 — building on Tutorial VM via SSH
 **Scale target:** ~10 students now; design must scale to 50+ students, 3 subjects, years of history
-**Subjects:** DSE Math (Core + M1/M2 references), expandable
+**Subjects:** CORE (DSE Math) + M1/M2 (students choose **either M1 or M2, not both** — per HKDSE-SYLLABUS.md). M1 = "Calculus and Statistics", M2 = "Algebra and Calculus".
 **Storage host:** Tutorial VM (192.168.139.106), private data directory
 
 ---
@@ -47,7 +47,7 @@ CREATE TABLE students (
   level TEXT,                       -- 'S4', 'S5', 'S6'
   learning_style TEXT,
   notes TEXT,
-  active INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL DEFAULT 'pending',  -- pending | active | withdrawn
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -132,14 +132,36 @@ data/materials/<student-slug>/<subject>/<topic>/
 
 ### 7. Decisions (answered by Lam 2026-12-08)
 
-- [x] **M1/M2:** start alongside Core — depends on which students join. Schema handles it (subjects are rows); seed M1/M2 topics when the first M1/M2 student enrolls.
-- [x] **Channel structure:** NO per-student channels (too many for ~10 students). Instead: **one channel per subject** (DSE Math, M1, M2 as they start) + **DMs for private per-student queries**. Records live in the DB; the bot answers privately. Cross-student visibility: none — each student only ever sees their own records via DM.
+- [x] **M1/M2:** start alongside Core — depends on which students join. Schema handles it (subjects are rows); seed M1/M2 topics when the first M1/M2 student enrolls. **Note:** DSE students choose either M1 or M2, not both — a student takes Core + at most one module.
+- [x] **Subject codes:** `CORE`, `M1`, `M2` with display names ("DSE Mathematics (Core)", "M1: Calculus and Statistics", "M2: Algebra and Calculus").
+- [x] **Channel structure:** NO per-student channels (too many for ~10 students). Instead: **one channel per subject** (CORE, M1, M2 as they start) + a **#registration channel** for intake + **DMs for private per-student queries**. Records live in the DB; the bot answers privately. Cross-student visibility: none.
 - [x] **Parent reports:** out of scope. Students are mostly adults; Lam reports to students directly.
+
+### 7b. Security model (no passwords anywhere)
+
+Five layers, none depending on the LLM "remembering to be careful":
+1. **Envelope identity** — gateway injects the verified sender Discord ID; the model never sees or sets it.
+2. **Scoped retrieval tool** — `get_my_records` keyed to the envelope sender ID; **no parameter for another student's ID exists**. Materials retrieval goes through the same path. Prompt injection hits a wall: the tool has no cross-student capability.
+3. **DM allowlist** — bot only talks to approved IDs (owner + enrolled students). Agent adds IDs only through the approved-enrollment path.
+4. **Approval gate** — registration creates `status=pending` rows; Lam approves → `status=active` + allowlist entry + welcome DM. Agent is clerk, not admissions officer.
+5. **Write rules** — lesson logging from Lam's sessions or verified student context; destructive ops (delete, edit history) require Lam.
+
+Discord identity = authentication; allowlist = admission; DB scoping = authorization; LLM = reasoning only.
+
+### 7c. Registration flow
+
+1. Student posts in #registration: name, level, subjects.
+2. Agent creates `students` row with `status=pending`, captures Discord ID.
+3. Agent pings Lam: "New registration: <name>, <level>, <subjects> — approve?"
+4. Lam approves → agent flips to `active`, adds Discord ID to DM allowlist, sends welcome DM.
+5. Rejected/ignored registrations stay `pending` (no records accrue, no DM access).
 
 ### 8. Build order (confirmed, ready to execute)
 
-1. Create `~/tutoral-data/` on Tutorial VM; init SQLite schema (v1 above) + seed subjects (DSE_MATH) + topics from HKDSE-SYLLABUS.md.
-2. Bot tooling: read/write helpers the agent uses around lessons (log lesson, append mistake, update progress, query student history).
-3. Backup job: daily snapshot to mini via Tailscale; verify restore once.
-4. Wire into agent workflow: AGENTS.md rule — bot logs every lesson end (topics, summary, mistakes, homework) before closing the session.
-5. First real lesson → validate the loop → adjust schema if reality disagrees.
+1. Create `~/tutoral-data/` on Tutorial VM; init SQLite schema (v1 above, with `status` column) + seed subjects (CORE/M1/M2) + CORE topics from HKDSE-SYLLABUS.md.
+2. Bot tooling: scoped retrieval (`get_my_records` keyed to envelope sender ID), lesson logging, mistake append, progress update, student-history query.
+3. Registration flow: #registration channel handling, pending→active states, Lam approval ping.
+4. DM allowlist wiring: owner + approved students only.
+5. Backup job: daily snapshot to mini via Tailscale; verify restore once.
+6. Wire into agent workflow: AGENTS.md rule — bot logs every lesson end (topics, summary, mistakes, homework) before closing the session.
+7. First real lesson → validate the loop → adjust schema if reality disagrees.
