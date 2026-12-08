@@ -160,6 +160,8 @@ Discord identity = authentication; allowlist = admission; DB scoping = authoriza
 
 **Why DM-first:** personal info (name, school level) never posted publicly; the registration conversation lives in the student's isolated session; #registration stays a clean signal channel. Note: an unapproved user can open a DM conversation but cannot access any records (scoped tool requires an enrolled student ID) — the allowlist controls data access, not conversation entry.
 
+**Button upgrade (2026-12-08, pending Lam approval):** Discord components v2 support verified in docs. Plan: permanent "Register" button in #registration (reusable=true) → press opens a **modal form** (name, level S4/S5/S6, subject CORE/M1/M2) → structured submit creates the pending row → DM invitation → Lam approves. Constraints: components single-use by default (set reusable); callbacks expire after 30 min default; button pressable by any server member (open intake, approval gate unchanged).
+
 ### 8. Build order (confirmed) — STATUS 2026-12-08
 
 1. ✅ **Done.** `~/tutoral-data/` on Tutorial VM; SQLite schema v1 (with `status` column) at `schema/init.sql`; subjects seeded as CORE/M1/M2; 45 CORE topic rows (42 topics + 3 unit rows) from HKDSE-SYLLABUS.md §1.
