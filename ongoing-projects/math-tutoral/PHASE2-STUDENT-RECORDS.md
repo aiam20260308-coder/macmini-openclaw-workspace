@@ -153,14 +153,14 @@ Discord identity = authentication; allowlist = admission; DB scoping = authoriza
 1. Student posts "I want to register" in #registration (public signal only, no personal info).
 2. Agent does TWO things immediately: (a) replies in-channel "I will DM you and continue the process after I have the approval"; (b) DMs Lam's teacher account (`discord:170727204500668416`) with ONLY the student's Discord username + ID, asking "approve?".
 3. Lam approves.
-4. **ONLY AFTER approval** (approved action), agent then: (i) adds the student's Discord ID to the DM allowlist itself, (ii) runs `register` → pending row → `approve --owner` → active, (iii) DMs the student to collect name, level (S4-S6), subject(s) (CORE/M1/M2), **chat language**, and **study language** — stored via `complete --chat-language zh|en --study-language zh|en`.
-5. Agent chats with the student in their **chat language**; produces/selects study materials in their **study language**.
+4. **ONLY AFTER approval** (approved action), agent then: (i) adds the student's Discord ID to the DM allowlist itself, (ii) runs `register` → pending row → `approve --owner` → active, (iii) DMs the student to collect name, level (S4-S6), subject(s) (CORE/M1/M2), and **chat language** — stored via `complete --chat-language zh|en`. Study/material language is NOT asked — fixed to English.
+5. Agent chats with the student in their **chat language**; all study materials are in **English**.
 6. Rejected/ignored registrations stay `pending` (no records accrue, no DM data access).
 
-**Split language fields (2026-12-08):** two separate columns on `students`, deliberately named to avoid confusion:
-- `chat_language` — the language the student uses to **chat** with the tutor (DMs, explanations, feedback). Default `en`.
-- `study_language` — the language of the actual **study materials** (worksheets, exam papers, terminology). Default `en`.
-- These can differ: a student may chat in Chinese but study in English. Collected post-approval via `complete`.
+**Language fields (revised 2026-12-08):**
+- `chat_language` — the language the student uses to **chat** with the tutor (DMs, explanations, feedback). Student chooses. Default `en`.
+- `study_language` — **fixed to `en`, not student-chosen** (Lam's decision 2026-12-08). All study materials are in English.
+- **Mathematical terminology is always in English**, even inside Chinese chat (e.g. "differentiation", "integral", "misconception" are never translated).
 
 **Why DM-first:** personal info (name, school level) never posted publicly; the registration conversation lives in the student's isolated session; #registration stays a clean signal channel. Note: an unapproved user can open a DM conversation but cannot access any records (scoped tool requires an enrolled student ID) — the allowlist controls data access, not conversation entry.
 
