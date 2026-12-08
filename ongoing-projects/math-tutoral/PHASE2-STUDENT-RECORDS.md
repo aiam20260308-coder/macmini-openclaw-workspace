@@ -164,4 +164,9 @@ Discord identity = authentication; allowlist = admission; DB scoping = authoriza
 4. ✅ **Done.** DM allowlist: `channels.discord.dmPolicy=allowlist`, `allowFrom` = Lam's two Discord IDs (teacher `170727204500668416`, owner account `1563594784377937931`). Students added on approval (AGENTS.md rule 3 reminds Lam).
 5. ✅ **Done — with a design correction.** Backup is a **mini-side daily pull** (`~/tutoral-backups/pull-backup.sh`, cron 03:30), NOT VM→mini push. Reason: OrbStack's SSH proxy owns port 22 on the mini and rejects VM→mini key auth; mini→VM pull works cleanly. 7-daily retention; restore verified 2026-12-08 (full DB integrity from archive). Tailscale migration noted for when the Air joins.
 6. ✅ **Done.** VM agent AGENTS.md: Student Records section — always use the tool via exec, sender-ID discipline, registration rules, lesson-logging-at-end-of-lesson rule, mistake severity/pattern tagging, identity-contradiction rule.
-7. ⏳ **Pending.** First real lesson → validate the loop → adjust schema if reality disagrees.
+7. ✅ **Partially done.** Registration flow validated live 2026-12-08: Lam registered via aiam account in #registration, agent captured Discord ID correctly, approval flow worked (row: Alex lam, S4, CORE+M2, status=active).
+8. ✅ **DM session isolation** (added after live test): `session.dmScope: "per-peer"` set on VM gateway — each DM partner gets an isolated session, preventing cross-student transcript bleed. Complements the scoped tool: tool protects records, per-peer sessions protect conversation context.
+
+### 9. Open items
+- ⏳ First real lesson → validate lesson-logging loop → adjust schema if reality disagrees.
+- ⏳ Test student row (id 1, "Alex lam") still active in DB — keep as first record or clear after testing (Lam's call).
