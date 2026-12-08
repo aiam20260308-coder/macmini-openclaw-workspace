@@ -11,9 +11,9 @@ Completed projects **stay in place** — no archive folder. Mark them completed 
 ## Active
 
 ### math-tutoral
-**Status:** Active (Phase 1 deployed 2026-12-04 — LoggerBot + VM agent; tutoring features deferred)
+**Status:** Active (Phase 1 deployed 2026-12-04 — LoggerBot + VM agent; Phase 2 student-records design drafted 2026-12-08, pending approval)
 **Location:** `ongoing-projects/math-tutoral/`
-LoggerBot Discord bot + Tutoral VM agent config. VM: 192.168.139.106:18791. See `infra/tutoral.md`.
+LoggerBot Discord bot + Tutoral VM agent config. VM: 192.168.139.106:18791. See `infra/tutoral.md`. Phase 2 spec: `PHASE2-STUDENT-RECORDS.md`.
 
 ### manim-videos
 **Status:** Active (capability confirmed 2026-12-04; test scripts trashed 2026-12-06, architecture decision kept)
